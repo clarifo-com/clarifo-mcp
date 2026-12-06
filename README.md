@@ -2,15 +2,16 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/chasingnordics-clarifo-mcp-eisiss?v=cc402ccaf28b9c43a8761f64d2659822)](https://m8ven.ai/mcp/chasingnordics-clarifo-mcp-eisiss?s=readme)
 
-Clarifo is a financial research platform for US and Nordic listed companies.
+Clarifo is a financial research platform for US-listed companies (NYSE,
+Nasdaq) and Nordic companies on Nasdaq Helsinki, Stockholm and Copenhagen.
 Its hosted MCP server lets AI assistants search company filings, pull
 financial statements, compare and screen companies, and cite every figure
 back to the page of the report it came from. With your permission, the
 assistant can also keep the work in your Clarifo account.
 
-- **Data:** SEC filings (10-K, 10-Q, 8-K) and Nordic annual and interim
-  reports (ESEF), with financial statements and key figures over multiple
-  years.
+- **Data:** SEC EDGAR filings (10-K, 10-Q, 8-K) and the annual and interim
+  reports of Helsinki, Stockholm and Copenhagen listed companies (ESEF), with
+  financial statements and key figures over multiple years.
 - **Citations:** every read tool returns page ids that resolve to the source
   page (a rendered report page for Nordic filings, an SEC EDGAR link for US
   filings).

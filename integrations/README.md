@@ -1,7 +1,9 @@
 # Integrations
 
-Templates for connecting the Clarifo MCP server to agent frameworks and
-tools. Each folder runs on its own; copy it into your project.
+Templates for connecting the Clarifo MCP server
+(`https://mcp.clarifo.com/mcp`) to agent frameworks and tools. Each folder
+runs on its own; copy it into your project. The server covers SEC filings
+and Nordic annual and interim reports for US and Nordic listed companies.
 
 | Folder | Framework | Language | Auth |
 |---|---|---|---|

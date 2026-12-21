@@ -1,6 +1,8 @@
 # Clarifo in Cursor
 
-Copy the `.cursor` folder into your project (or merge it with yours):
+Connect Cursor to the Clarifo MCP server at `https://mcp.clarifo.com/mcp`
+for SEC filings and Nordic annual reports. Copy the `.cursor` folder into
+your project (or merge it with yours):
 
 - `.cursor/mcp.json` connects the Clarifo MCP server. Cursor opens the
   Clarifo sign-in in your browser on first use. For a user-wide setup put

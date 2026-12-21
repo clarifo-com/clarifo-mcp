@@ -1,56 +1,83 @@
-# Clarifo MCP server: SEC filings and Nordic financial data for Claude, ChatGPT and Cursor
+# Clarifo MCP server: financial filings for Claude, ChatGPT and Cursor
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/chasingnordics-clarifo-mcp-eisiss?v=cc402ccaf28b9c43a8761f64d2659822)](https://m8ven.ai/mcp/chasingnordics-clarifo-mcp-eisiss?s=readme)
+Clarifo is a **financial filings MCP server** for US and Nordic listed
+companies. The remote Model Context Protocol server at
+[`https://mcp.clarifo.com/mcp`](https://mcp.clarifo.com/mcp) lets Claude
+(Claude Desktop, Claude.ai and Claude Code), ChatGPT, Cursor and other
+MCP-compatible clients search **SEC filings** (10-K, 10-Q, 8-K) and
+**Nordic annual reports and interim reports**, pull source-linked financial
+data, compare and screen companies, and cite every figure to the filing
+page it came from.
 
-Clarifo is a financial research platform for US-listed companies (NYSE,
-Nasdaq) and Nordic companies on Nasdaq Helsinki, Stockholm and Copenhagen.
-Its hosted MCP server lets AI assistants search company filings, pull
-financial statements, compare and screen companies, and cite every figure
-back to the page of the report it came from. With your permission, the
-assistant can also keep the work in your Clarifo account.
+Coverage is **7,000+ listed companies** across **11 US and Nordic exchanges
+and growth markets** in the United States, Finland, Sweden and Denmark.
+Interactive clients sign in with **OAuth 2.1 + PKCE**. Full setup, plans
+and the tool list are in the
+[MCP documentation](https://www.clarifo.com/docs/mcp).
 
-- **Data:** SEC EDGAR filings (10-K, 10-Q, 8-K) and the annual and interim
-  reports of Helsinki, Stockholm and Copenhagen listed companies (ESEF), with
-  financial statements and key figures over multiple years.
-- **Citations:** every read tool returns page ids that resolve to the source
-  page (a rendered report page for Nordic filings, an SEC EDGAR link for US
-  filings).
-- **In the chat:** in ChatGPT and Claude, results come as views: charts,
-  Visual Story cards, the cited source page, a document preview and the
-  Clarifo panel (your portfolios and documents).
-- **Your workspace, opt-in:** company and filing data is read-only. Writing
-  to your own account (saving documents and notes, editing or publishing a
-  document, Automate, portfolio positions) is off until you turn it on in
-  Clarifo under Settings > Integrations, and happens only when you ask.
-  Edits, publishing and new automations need your approval in the chat, and
+## Overview and key capabilities
+
+- **SEC filings and Nordic reports.** Search 10-K, 10-Q and 8-K filings
+  from SEC EDGAR, plus ESEF annual reports, interim reports and stock
+  exchange releases from Nasdaq Helsinki, Stockholm and Copenhagen.
+- **Source-linked financial data.** Income statement, balance sheet, cash
+  flow and key figures over multiple years. Every read tool returns page
+  ids that resolve to the source: a rendered report page for Nordic
+  filings, an SEC EDGAR link for US filings.
+- **Research in the chat.** Compare companies, screen the universe, read
+  cited filing passages, and (in ChatGPT and Claude) open charts, Visual
+  Story cards, the cited source page and the Clarifo panel.
+- **Remote MCP server.** Streamable HTTP at `https://mcp.clarifo.com/mcp`.
+  Hosted by Clarifo. Works as a Claude financial filings connector and as a
+  ChatGPT or Cursor MCP server.
+- **Your workspace, opt-in.** Company and filing data is read-only.
+  Writing to your own account (documents, notes, edits, publishing,
+  Automate, portfolio positions) stays off until you turn it on in Clarifo
+  under Settings > Integrations, and happens only when you ask. Edits,
+  publishing and new automations need your approval in the chat, and
   nothing is deleted for good.
 
-## Developer Hub
+## Data coverage
 
-| | |
+| | Coverage |
 |---|---|
-| [**Cookbook**](cookbook/) | Recipes with prompts, tool flows and pitfalls: earnings reviews, peer comparisons, risk-factor changes, IFRS policies, pre-DD scans, monitoring, screening. |
-| [**Tools reference**](docs/tools/) | Every tool with parameters and behaviour, generated weekly from the production MCP schema. [Client differences](docs/tools/clients.md). |
-| [**Claude Code plugin**](plugins/clarifo/) | The MCP connection plus investment, financial-analysis, competitor and market-monitoring agents and three skills, in one install. |
-| [**Integrations**](integrations/) | Templates for the Claude Agent SDK, OpenAI Agents SDK, LangGraph, Vercel AI SDK, Cursor and n8n. |
-| [**Changelog**](CHANGELOG.md) | Service and repository versions. |
+| Companies | 7,000+ listed companies |
+| Markets | United States, Finland, Sweden and Denmark |
+| US exchanges | NYSE, Nasdaq, Cboe BZX, Texas Stock Exchange, and US OTC filers that report to the SEC |
+| Nordic exchanges | Nasdaq Helsinki, Nasdaq Stockholm and Nasdaq Copenhagen, plus their First North growth markets |
+| US sources | SEC EDGAR: 10-K, 10-Q, 8-K; 20-F / 40-F data for foreign private issuers; DEF 14A, Form 4, 13F and 13D / 13G on the MCP server |
+| Nordic sources | Annual reports (ESEF iXBRL), interim reports and stock exchange releases |
+| History | Key figures for 10+ years for US companies and 5+ years for most Nordic companies |
+| Citations | Every figure and quote links to the SEC filing or the Nordic report page |
 
-Questions and ideas go to [Discussions](https://github.com/clarifo-com/clarifo-mcp/discussions).
+First North growth-market companies do not file iXBRL/ESEF, so they have
+filing text and pre-aggregated screening metrics, but no full financial
+statements. Full statements exist for US issuers and for Helsinki,
+Stockholm and Copenhagen main-list companies. See
+[coverage](https://www.clarifo.com/docs/concepts/coverage) for markets,
+document types and years.
 
-## Endpoint
+## Endpoint and authentication
 
 ```text
 https://mcp.clarifo.com/mcp
 ```
 
-Streamable HTTP. Authentication is OAuth 2.1: on first connection your client
-opens a browser and you sign in with your Clarifo account (a 7-day free trial
-is available on the sign-in screen). Headless integrations can send a Clarifo
-Data API key as a bearer token instead; see the documentation.
+The server speaks Streamable HTTP. Interactive clients authenticate with
+**OAuth 2.1 + PKCE** (`S256`): on first connection the client opens a
+browser and you sign in with your Clarifo account.
 
-## Connect
+MCP access requires a Clarifo plan. New accounts can start a **7-day
+trial** on the sign-in screen; Stripe Checkout requires a card. Headless
+integrations can send a Clarifo Data API key as a bearer token instead;
+see the [MCP documentation](https://www.clarifo.com/docs/mcp).
+
+## Quick setup
 
 ### Claude (web, Claude Desktop, mobile)
+
+Clarifo is listed as a Claude financial filings connector in Anthropic's
+Connectors Directory:
 
 1. Open the Clarifo listing in the
    [Claude Connectors Directory](https://claude.ai/directory/connectors/clarifo)
@@ -58,7 +85,7 @@ Data API key as a bearer token instead; see the documentation.
 2. Sign in with your Clarifo account when the OAuth window opens.
 
 The connector is stored on your Claude account, so it works the same in
-Claude Desktop (macOS, Windows), on the web and on mobile.
+Claude Desktop (macOS, Windows), on Claude.ai and on mobile.
 
 If the directory is turned off for your workspace, add it as a custom
 connector: in Claude go to **Customize > Connectors**, click **+ Add >
@@ -87,6 +114,8 @@ Then run `/mcp` inside Claude Code and choose Clarifo to sign in.
 
 Add the Clarifo app from the
 [ChatGPT apps directory](https://chatgpt.com/plugins/plugin_asdk_app_6a620fee8fb081918a53bd0341a34664).
+Sign in with your Clarifo account when the OAuth window opens. Charts,
+source pages and the Clarifo panel open as views in the chat.
 
 ### Cursor
 
@@ -102,11 +131,22 @@ Add to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 }
 ```
 
+Cursor opens the Clarifo OAuth sign-in on first use. See
+[integrations/cursor](integrations/cursor/) for a project rule that tells
+the agent how to cite Clarifo figures.
+
+### Other MCP clients
+
+Any MCP client that supports Streamable HTTP and OAuth can connect to
+`https://mcp.clarifo.com/mcp`. After the first request, complete the
+OAuth 2.1 + PKCE sign-in in the browser. Client differences (views, tool
+count, API keys) are listed in [docs/tools/clients.md](docs/tools/clients.md).
+
 ### Claude Desktop config file (optional)
 
 `claude_desktop_config.json` only starts local servers, so the connector
-above is the recommended way. If you manage Claude Desktop through the config
-file, the [`mcp-remote`](https://github.com/geelen/mcp-remote) bridge
+above is the recommended way. If you manage Claude Desktop through the
+config file, the [`mcp-remote`](https://github.com/geelen/mcp-remote) bridge
 (Node.js 18+) connects it to the hosted server:
 
 ```json
@@ -125,12 +165,68 @@ on macOS and `%APPDATA%\Claude\claude_desktop_config.json` on Windows. Restart
 Claude Desktop after editing it; the first request opens the OAuth sign-in in
 your browser.
 
+## Tools
+
+The assistant chooses the tool from your question. Clarifo has around 55
+tools. Names below match the production MCP schema grouped in
+[`scripts/tools_reference/categories.json`](scripts/tools_reference/categories.json).
+Parameters and behaviour are in the
+[tools reference](docs/tools/) and the
+[MCP documentation](https://www.clarifo.com/docs/mcp).
+
+| Area | Tools |
+|---|---|
+| Company lookup and research | `get_company_snapshot`, `research_company`, `resolve_entities`, `discover_companies`, `get_sector_peer_set`, `dd_quickscan`, `get_company_profile` |
+| Filings and cited sources | `search_filings`, `search_filing_content`, `get_filing_snapshot`, `fetch_edgar_filing_on_demand`, `document_summary`, `reporting_change` |
+| Financials | `get_company_financials`, `get_financial_statement`, `compare_companies`, `get_revenue_geography`, `get_segment_financials`, `screen_segments` |
+| Screening | `screen_companies`, `screen_companies_multi`, `screen_quality_growers`, `screen_metric_trend` |
+| Trends, forecasts, valuation and prices | `detect_inflection_points`, `forecast_financials`, `value_company`, `get_valuation_history`, `get_industry_valuation_benchmark`, `get_stock_price` |
+| US ownership, insiders, governance and events | `ownership`, `insider_activity`, `governance`, `company_events` |
+| Reporting standards and intelligence | `answer_reporting_standards`, `intelligence` |
+| CEO Barometer | `get_ceo_barometer`, `score_ceo_sentiment_for_company` |
+| Charts, cards and views | `render_chart`, `generate_visual_cards`, `get_visual_cards_guide`, `open_in_clarifo` |
+| Your workspace (read) | `list_workspace_items`, `get_workspace_item`, `portfolios`, `notes`, `automations` |
+| Your workspace (write, opt-in) | `save_to_workspace`, `save_note`, `preview_document_update`, `apply_document_update`, `create_automation_draft`, `activate_automation`, `update_automation`, `move_to_trash`, `restore_from_trash` |
+
+US segment tools (`get_segment_financials`, `screen_segments`) and the US
+ownership, insider, governance and 8-K event tools apply to US issuers.
+Four AI-narrated capabilities are Pro-only: `document_summary`,
+`answer_reporting_standards`, the narrated brief of `intelligence`, and
+`score_ceo_sentiment_for_company`. Plans and limits are in the
+[MCP documentation](https://www.clarifo.com/docs/mcp).
+
 ## Example prompts
 
-- "Compare NVIDIA and AMD data-center segment revenue and gross margin across the last four quarters."
-- "Get Nokia Q1 2026 revenue and compare it to Ericsson for the same quarter."
+US SEC filings:
+
 - "Summarize the AI risk factors in Microsoft's latest 10-K and compare them to Alphabet's."
+- "What changed in NVIDIA's 10-K risk factors versus the previous annual report?"
+- "Compare NVIDIA and AMD data-center segment revenue and gross margin across the last four quarters."
+- "Review Apple's latest 10-Q: revenue, operating margin and cash flow versus the same quarter last year, with citations."
+- "List recent 8-K events for Salesforce and quote the material items."
+
+Nordic annual reports and interim reports:
+
+- "Get Nokia Q1 2026 revenue from the interim report and compare it to Ericsson for the same quarter."
 - "How do Nordic industrial companies apply IFRS 16 to leases in their latest annual reports?"
+- "Compare Kone and Atlas Copco on operating margin over the last three fiscal years, with a citation for every figure."
+- "Find Kesko's latest annual report and quote the IFRS 16 lease policy note, with the page."
+
+More recipes, with the tools that run and the pitfalls, are in the
+[Cookbook](cookbook/).
+
+## Developer Hub
+
+| | |
+|---|---|
+| [**Cookbook**](cookbook/) | Recipes with prompts, tool flows and pitfalls: earnings reviews, peer comparisons, risk-factor changes, IFRS policies, pre-DD scans, monitoring, screening. |
+| [**Tools reference**](docs/tools/) | Every tool with parameters and behaviour, generated weekly from the production MCP schema. [Client differences](docs/tools/clients.md). |
+| [**Claude Code plugin**](plugins/clarifo/) | The MCP connection plus investment, financial-analysis, peer-benchmark and market-monitoring agents and three skills, in one install. |
+| [**Integrations**](integrations/) | Templates for the Claude Agent SDK, OpenAI Agents SDK, LangGraph, Vercel AI SDK, Cursor and n8n. |
+| [**Changelog**](CHANGELOG.md) | Service and repository versions. |
+| [**llms.txt**](llms.txt) | Short index of this repository for AI crawlers and coding agents. |
+
+Questions and ideas go to [Discussions](https://github.com/clarifo-com/clarifo-mcp/discussions).
 
 ## Support and security
 
@@ -149,7 +245,8 @@ license; see [NOTICE](NOTICE).
 
 ## Links
 
-- Full documentation, plans and limits: https://www.clarifo.com/docs/mcp
-- Product: https://www.clarifo.com/product/features
-- MCP documentation: https://www.clarifo.com/docs/mcp
-- Pricing: https://www.clarifo.com/pricing
+- Product: [https://www.clarifo.com](https://www.clarifo.com)
+- MCP documentation: [https://www.clarifo.com/docs/mcp](https://www.clarifo.com/docs/mcp)
+- Coverage: [https://www.clarifo.com/docs/concepts/coverage](https://www.clarifo.com/docs/concepts/coverage)
+- Pricing: [https://www.clarifo.com/pricing](https://www.clarifo.com/pricing)
+- Support: [support@clarifo.com](mailto:support@clarifo.com)

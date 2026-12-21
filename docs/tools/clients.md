@@ -1,7 +1,8 @@
 # Client differences
 
-The Clarifo MCP server exposes the same tools to every client. What differs
-is how a client signs in, how it shows results and how many tools it loads.
+The Clarifo MCP server at `https://mcp.clarifo.com/mcp` exposes the same
+tools to every client. Interactive clients sign in with OAuth 2.1 + PKCE.
+What differs is how a client shows results and how many tools it loads.
 
 | Client | Sign-in | Rich views | Notes |
 |---|---|---|---|

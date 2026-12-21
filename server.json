@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.clarifo/clarifo",
   "title": "Clarifo",
-  "description": "Source-cited financial research on US and Nordic company filings.",
+  "description": "Remote MCP server for source-linked SEC filings and Nordic annual reports on 7,000+ US and Nordic listed companies.",
   "websiteUrl": "https://www.clarifo.com/docs/mcp",
   "repository": {
     "url": "https://github.com/clarifo-com/clarifo-mcp",

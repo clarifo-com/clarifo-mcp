@@ -1,6 +1,7 @@
 # Clarifo plugin for Claude Code
 
-Installs the Clarifo MCP server together with research agents and skills.
+Installs the Clarifo MCP server (`https://mcp.clarifo.com/mcp`) together
+with research agents and skills for SEC filings and Nordic annual reports.
 
 ```text
 /plugin install clarifo --marketplace clarifo-com/clarifo-mcp

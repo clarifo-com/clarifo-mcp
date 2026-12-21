@@ -2,8 +2,10 @@
 
 Recipes for financial research with the Clarifo MCP server in Claude,
 ChatGPT, Claude Code, Cursor and agent SDKs. Each recipe answers one
-question, gives a prompt you can paste, shows which tools run and why, and
-lists the pitfalls.
+question about SEC filings or Nordic annual and interim reports, gives a
+prompt you can paste, shows which tools run and why, and lists the
+pitfalls. Every figure in a finished answer should keep its citation to
+the filing page.
 
 | Recipe | Markets | Category |
 |---|---|---|

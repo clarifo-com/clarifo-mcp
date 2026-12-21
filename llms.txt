@@ -1,12 +1,20 @@
 # Clarifo MCP
 
-> Clarifo is a financial research platform for US (NYSE, NASDAQ) and Nordic (Helsinki, Stockholm, Copenhagen) listed companies. Its hosted MCP server at https://mcp.clarifo.com/mcp lets AI assistants search SEC filings and Nordic annual and interim reports, pull financial statements, compare and screen companies, and cite every figure to the page of the report it came from.
+> Clarifo is a financial filings MCP server for 7,000+ listed companies in the United States, Finland, Sweden and Denmark, on 11 US and Nordic exchanges and growth markets. The remote server at https://mcp.clarifo.com/mcp lets Claude, ChatGPT, Cursor and other MCP clients search SEC filings (10-K, 10-Q, 8-K) and Nordic annual reports and interim reports, pull source-linked financial data, compare and screen companies, and cite every figure to the page of the report it came from.
 
-Connect from Claude (Connectors Directory), ChatGPT (apps directory), Claude Code (`claude mcp add --transport http clarifo https://mcp.clarifo.com/mcp`), Cursor or any MCP client. Sign-in is OAuth 2.1; headless clients use a Clarifo Data API key as a bearer token. Company and filing data is read-only; writing to the user's own Clarifo workspace is opt-in.
+Connect from Claude (Connectors Directory; Claude Desktop, Claude.ai and mobile), ChatGPT (apps directory), Claude Code (`claude mcp add --transport http clarifo https://mcp.clarifo.com/mcp`), Cursor or any MCP client. Interactive sign-in is OAuth 2.1 + PKCE; headless clients use a Clarifo Data API key as a bearer token. Company and filing data is read-only; writing to the user's own Clarifo workspace is opt-in. MCP documentation: https://www.clarifo.com/docs/mcp. Product: https://www.clarifo.com. Support: support@clarifo.com.
+
+## Coverage
+
+- 7,000+ listed companies on 11 exchanges and growth markets: NYSE, Nasdaq, Cboe BZX, Texas Stock Exchange and US OTC filers; Nasdaq Helsinki, Nasdaq Stockholm and Nasdaq Copenhagen and their First North growth markets.
+- US sources: SEC EDGAR filings (10-K, 10-Q, 8-K), with 20-F / 40-F data for foreign private issuers. The MCP server also covers 8-K events, DEF 14A proxy data, Form 4 insider trades, 13F ownership and Schedule 13D / 13G holders above 5%.
+- Nordic sources: ESEF annual reports, interim reports and stock exchange releases from Helsinki, Stockholm and Copenhagen.
+- First North companies have filing text and screening metrics, not full financial statements.
+- Every read tool returns citations that resolve to the SEC filing or the Nordic report page.
 
 ## Docs
 
-- [README and setup](https://github.com/clarifo-com/clarifo-mcp/blob/main/README.md): endpoint, authentication, client setup
+- [README and setup](https://github.com/clarifo-com/clarifo-mcp/blob/main/README.md): endpoint, OAuth 2.1 + PKCE, client setup, coverage, tools and example prompts
 - [Tools reference](https://github.com/clarifo-com/clarifo-mcp/blob/main/docs/tools/README.md): every tool, its parameters and behaviour, generated from the production schema
 - [Client differences](https://github.com/clarifo-com/clarifo-mcp/blob/main/docs/tools/clients.md): Claude, ChatGPT, Claude Code, Cursor, SDKs, n8n
 - [Official documentation](https://www.clarifo.com/docs/mcp): plans, limits, full product docs
@@ -23,7 +31,7 @@ Connect from Claude (Connectors Directory), ChatGPT (apps directory), Claude Cod
 
 ## Agents and integrations
 
-- [Claude Code plugin](https://github.com/clarifo-com/clarifo-mcp/tree/main/plugins/clarifo): investment, financial analysis, competitor and market-monitoring agents; earnings review, peer comparison and pre-DD skills
+- [Claude Code plugin](https://github.com/clarifo-com/clarifo-mcp/tree/main/plugins/clarifo): investment, financial analysis, peer-benchmark and market-monitoring agents; earnings review, peer comparison and pre-DD skills
 - [Integration templates](https://github.com/clarifo-com/clarifo-mcp/tree/main/integrations): Claude Agent SDK, OpenAI Agents SDK, LangGraph, Vercel AI SDK, Cursor, n8n
 
 ## Optional

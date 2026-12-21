@@ -1,7 +1,7 @@
 {
   "name": "clarifo",
   "version": "0.1.0",
-  "description": "Source-cited financial research on US and Nordic listed companies, with ready-made research agents and skills.",
+  "description": "Source-cited SEC filings and Nordic annual reports for US and Nordic listed companies, with ready-made research agents and skills.",
   "author": {
     "name": "Clarifo",
     "email": "support@clarifo.com",

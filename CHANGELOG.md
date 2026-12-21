@@ -20,6 +20,11 @@ them for people.
 - Licensing: MIT for code, CC BY 4.0 for documentation; see `NOTICE` for what
   is excluded.
 
+### Changed
+- README and `llms.txt`: clearer overview of the financial filings MCP
+  server, verified US and Nordic coverage, OAuth 2.1 + PKCE, tool groups
+  and example prompts for SEC filings and Nordic annual reports.
+
 ## [1.2.1]
 
 ### Changed
